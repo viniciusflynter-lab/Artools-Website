@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Aura Pen - A caneta mais tecnológica do mundo</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base / Minimalist Premium Look */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFAF9; /* Clean Off-White */
+            color: #1C1917;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Subtle Noise - keeps the premium texture without visual clutter */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.02;
+            pointer-events: none;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Outline Text matching the Design System / Reference */
+        .text-outline {
+            -webkit-text-stroke: 1.5px #1C1917;
+            color: transparent;
+        }
+
+        /* Premium Buttons */
+        .btn-beam {
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+        .btn-beam::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            z-index: -1;
+            background: conic-gradient(from 90deg at 50% 50%, #E2E8F0 0%, #000000 50%, #E2E8F0 100%);
+            animation: spin 4s linear infinite;
+            border-radius: inherit;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .btn-beam:hover::before {
+            opacity: 1;
+        }
+        .btn-beam-content {
+            background-color: #1C1917;
+            color: white;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            border-radius: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Smooth Scroll Config */
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: hidden; }
+        .lenis.lenis-scrolling iframe { pointer-events: none; }
+
+        /* Animation utilities */
+        .reveal-line {
+            overflow: hidden;
+            display: block;
+        }
+        .reveal-line-inner {
+            display: block;
+            transform: translateY(110%);
+            will-change: transform;
+        }
+        
+        .video-container {
+            will-change: transform;
+        }
+
+        @keyframes scroll-down {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(300%); }
+        }
+    </style>
+</head>
+
+<body class="antialiased min-h-screen selection:bg-stone-800 selection:text-white relative bg-gradient-to-b from-[#FAFAF9] to-[#F5F5F4]">
+
+    <div class="noise"></div>
+
+    <div id="scroll-track" class="h-[300vh] w-full relative">
+        <div class="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
+
+            <div class="relative z-10 w-full max-w-[1440px] mx-auto h-full px-8 md:px-16 flex items-center justify-between pointer-events-none">
+
+                <!-- Left Content: Typography & CTA -->
+                <!-- We ensure enough width so words don't break bizarrely -->
+                <div class="left-content-block w-full md:w-[60%] lg:w-[50%] flex flex-col justify-center gap-6 z-20 pointer-events-auto">
+                    
+                    <!-- Headline: White-space nowrap guarantees no breaking -->
+                    <h1 class="font-display text-5xl md:text-6xl lg:text-[5.5rem] font-bold tracking-tighter leading-[1.05] text-stone-900 headline-text whitespace-nowrap">
+                        <span class="reveal-line"><span class="reveal-line-inner pb-1">A caneta</span></span>
+                        <span class="reveal-line"><span class="reveal-line-inner text-outline font-medium pb-1">mais tecnológica</span></span>
+                        <span class="reveal-line"><span class="reveal-line-inner pb-1">do mundo.</span></span>
+                    </h1>
+
+                    <!-- Support Text: Natural wrap -->
+                    <div class="reveal-line mt-2">
+                        <p class="text-base md:text-lg text-stone-600 font-light max-w-md description-text leading-relaxed reveal-line-inner whitespace-normal">
+                            A Artools Precision Pen redefine o equilíbrio entre peso, fluxo e design. Feita para criadores que exigem perfeição em cada traço.
+                        </p>
+                    </div>
+
+                    <!-- CTA Area -->
+                    <div class="flex flex-col sm:flex-row gap-4 mt-6 cta-area items-start sm:items-center reveal-fade opacity-0 translate-y-4">
+                        <!-- Primary Button -->
+                        <div class="magnetic-btn-wrap relative inline-block">
+                            <button class="magnetic-btn btn-beam p-[1px] rounded-full group relative z-10 w-full sm:w-auto shadow-xl shadow-stone-900/10 hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300">
+                                <div class="btn-beam-content px-8 py-3.5 rounded-full bg-stone-900 hover:bg-stone-800 text-sm font-sans font-medium transition-colors flex items-center justify-center">
+                                    Comprar Agora
+                                </div>
+                            </button>
+                        </div>
+
+                        <!-- Secondary Button -->
+                        <div class="magnetic-btn-wrap relative inline-block">
+                            <button class="magnetic-btn px-8 py-3.5 bg-white backdrop-blur border border-stone-200 rounded-full text-stone-900 font-sans font-medium text-sm hover:border-stone-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2 group shadow-sm">
+                                Explorar <span class="group-hover:translate-y-1 transition-transform">↓</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Element: Full Screen Canvas Sequence -->
+                <div class="absolute inset-0 w-full h-full z-0 pointer-events-none flex items-center justify-center">
+                    <!-- Clean Floating Video via Canvas with Multiply Blend Mode -->
+                    <div class="video-container relative w-full h-full flex items-center justify-center transform-gpu">
+                        <canvas id="hero-canvas" class="w-full h-full object-cover mix-blend-multiply opacity-0"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bottom Center Decorator -->
+                <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-0 reveal-fade translate-y-4 z-20">
+                    <span class="text-[9px] font-mono uppercase tracking-[0.2em] text-stone-400 font-medium">Scroll to control</span>
+                    <div class="w-[1px] h-10 bg-stone-300 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1/2 bg-stone-900 animate-[scroll-down_2s_ease-in-out_infinite]"></div>
+                    </div>
+                </div>
+
+                <!-- Right Decorator -->
+                <div class="hidden md:flex absolute right-12 top-1/2 -translate-y-1/2 flex-col items-center gap-4 opacity-0 reveal-fade translate-x-4 z-20">
+                    <span class="text-[10px] font-mono text-stone-900 font-bold">01</span>
+                    <div class="w-[1px] h-16 bg-stone-300"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis"></script>
+
+    <script>
+        // 1. Initialize Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.5,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 2. Custom Line Animation
+            const entryTl = gsap.timeline({ defaults: { ease: "power4.out" } });
+            
+            entryTl.to('.reveal-line-inner', {
+                y: 0,
+                duration: 1.4,
+                stagger: 0.15,
+                delay: 0.2
+            })
+            .to('.reveal-fade', {
+                opacity: 1,
+                y: 0,
+                x: 0,
+                duration: 1,
+                stagger: 0.1
+            }, "-=0.8")
+            .to('#hero-canvas', {
+                opacity: 1,
+                duration: 2,
+                ease: "power2.inOut"
+            }, "-=1.2");
+
+            // 3. Float animation for canvas container
+            gsap.to('.video-container', {
+                y: -10,
+                duration: 4,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            // 4. Canvas Image Sequence Scrubbing (Apple/Tesla Technique)
+            const canvas = document.getElementById("hero-canvas");
+            const context = canvas.getContext("2d");
+
+            // Total frames extracted from your video
+            const frameCount = 192; 
+            const currentFrame = index => (
+                `assets/frames/frame_${(index + 1).toString().padStart(4, '0')}.webp`
+            );
+
+            const images = [];
+            const aura = { frame: 0 };
+
+            // Preload images
+            for (let i = 0; i < frameCount; i++) {
+                const img = new Image();
+                img.src = currentFrame(i);
+                images.push(img);
+            }
+
+            // Draw first frame exactly when it loads
+            images[0].onload = render;
+
+            function render() {
+                if (images[aura.frame].complete) {
+                    canvas.width = images[aura.frame].width;
+                    canvas.height = images[aura.frame].height;
+                    context.clearRect(0, 0, canvas.width, canvas.height);
+                    context.drawImage(images[aura.frame], 0, 0);
+                }
+            }
+
+            // ScrollTrigger for Canvas
+            let scrubTl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#scroll-track",
+                    start: "top top",
+                    end: "bottom bottom",
+                    scrub: 0.5, // 0.5 makes it butter smooth without heavy lag
+                }
+            });
+
+            scrubTl.to(aura, {
+                frame: frameCount - 1,
+                snap: "frame",
+                ease: "none",
+                onUpdate: render
+            }, 0);
+
+            // Parallax text
+            scrubTl.to('.left-content-block', { 
+                y: -150, 
+                opacity: 0, 
+                ease: "power1.inOut" 
+            }, 0);
+
+            // Elevate floating canvas on scroll (adds depth to the pen)
+            scrubTl.to('.video-container', {
+                yPercent: -5,
+                scale: 1.05,
+                ease: "power1.inOut"
+            }, 0);
+
+
+            // 5. Magnetic Hover Effect
+            const magneticWraps = document.querySelectorAll('.magnetic-btn-wrap');
+            magneticWraps.forEach(wrap => {
+                const btn = wrap.querySelector('.magnetic-btn');
+                wrap.addEventListener('mousemove', (e) => {
+                    const rect = wrap.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.6, ease: "power3.out" });
+                });
+                wrap.addEventListener('mouseleave', () => {
+                    gsap.to(btn, { x: 0, y: 0, duration: 1, ease: "elastic.out(1, 0.3)" });
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
