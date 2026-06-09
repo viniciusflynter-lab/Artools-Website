@@ -1,7 +1,7 @@
 import cv2
 import os
 
-video_path = 'assets/raw_files/video2.mp4'
+video_path = 'assets/media/videos/video2.mp4'
 output_dir = 'assets/frames'
 
 if not os.path.exists(output_dir):

@@ -383,7 +383,7 @@
                             class="absolute inset-0 bg-gradient-to-b from-transparent via-white/20 to-transparent z-20 translate-y-[-100%] group-hover:translate-y-[100%] transition-transform duration-[1.5s] ease-in-out pointer-events-none">
                         </div>
 
-                        <img src="assets/raw_files/artools_tech_feature.png" alt="Artools Tech Detail"
+                        <img src="assets/media/images/tech_pen.png" alt="Artools Tech Detail"
                             class="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100 mix-blend-multiply">
 
                         <!-- Overlay UI Elements - Glassmorphism -->
@@ -555,7 +555,7 @@
     <section class="h-screen w-full relative overflow-hidden flex items-center justify-center bg-stone-900">
         <!-- Background Video -->
         <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-60">
-            <source src="assets/raw_files/video.mp4" type="video/mp4">
+            <source src="assets/media/videos/video.mp4" type="video/mp4">
         </video>
 
         <!-- Overlay Texture -->
@@ -650,7 +650,7 @@
                     const img = new Image();
                     // Pad with leading zeros: 0001, 0002...
                     const frameNumber = i.toString().padStart(4, '0');
-                    img.src = `assets/video_frames/frame_${frameNumber}.jpg`;
+                    img.src = `assets/frames/frame_${frameNumber}.webp`;
                     images.push(img);
                 }
             };
